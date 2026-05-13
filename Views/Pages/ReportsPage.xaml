@@ -1,0 +1,126 @@
+﻿<Page x:Class="RetailStore.Views.Pages.ReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Reports">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+
+            <TextBlock Text="Reports" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
+
+            <!-- Filter bar -->
+            <Border BorderBrush="#E0E0E0" BorderThickness="1"
+                    CornerRadius="8" Padding="16" Margin="0,0,0,16"
+                    Background="#F9F9F9">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="From:" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="13"/>
+                    <DatePicker x:Name="dpFrom" Width="140" Height="32" Margin="0,0,16,0"/>
+
+                    <TextBlock Text="To:" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="13"/>
+                    <DatePicker x:Name="dpTo" Width="140" Height="32" Margin="0,0,16,0"/>
+
+                    <Button Content="🔍 Filter" Height="32" Padding="14,0"
+                            Background="#1565C0" Foreground="White"
+                            BorderThickness="0" Cursor="Hand"
+                            Click="btnFilter_Click"/>
+                    <Button Content="Today" Height="32" Padding="10,0" Margin="8,0,0,0"
+                            Background="#E3F2FD" Foreground="#1565C0"
+                            BorderThickness="1" BorderBrush="#90CAF9" Cursor="Hand"
+                            Click="btnToday_Click"/>
+                    <Button Content="This Month" Height="32" Padding="10,0" Margin="8,0,0,0"
+                            Background="#E3F2FD" Foreground="#1565C0"
+                            BorderThickness="1" BorderBrush="#90CAF9" Cursor="Hand"
+                            Click="btnThisMonth_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Summary Cards -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="#E8F5E9" CornerRadius="10"
+                        Margin="0,0,8,0" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Total Revenue" FontSize="12" Foreground="#2E7D32" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="lblTotalRevenue" Text="0 VND" FontSize="20"
+                                   FontWeight="Bold" Foreground="#2E7D32"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="#E3F2FD" CornerRadius="10"
+                        Margin="4,0,4,0" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Total Orders" FontSize="12" Foreground="#1565C0" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="lblTotalOrders" Text="0" FontSize="20"
+                                   FontWeight="Bold" Foreground="#1565C0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Background="#FFF3E0" CornerRadius="10"
+                        Margin="8,0,0,0" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Average Order" FontSize="12" Foreground="#E65100" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="lblAvgOrder" Text="0 VND" FontSize="20"
+                                   FontWeight="Bold" Foreground="#E65100"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Two columns: Sales List + Best Sellers -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="320"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Sales List -->
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                    <TextBlock Text="Sales List" FontSize="15"
+                               FontWeight="Bold" Margin="0,0,0,10"/>
+                    <DataGrid x:Name="dgSales"
+                              AutoGenerateColumns="False" IsReadOnly="True"
+                              RowHeight="34" ColumnHeaderHeight="36"
+                              BorderBrush="#E0E0E0" BorderThickness="1"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#F5F5F5"
+                              AlternatingRowBackground="#FAFAFA"
+                              MaxHeight="360">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#"        Binding="{Binding SaleId}"      Width="50"/>
+                            <DataGridTextColumn Header="Date"     Binding="{Binding SaleDate, StringFormat=dd/MM HH:mm}" Width="110"/>
+                            <DataGridTextColumn Header="Total"    Binding="{Binding TotalAmount, StringFormat=N0}"    Width="90"/>
+                            <DataGridTextColumn Header="Discount" Binding="{Binding DiscountAmount, StringFormat=N0}" Width="80"/>
+                            <DataGridTextColumn Header="Final"    Binding="{Binding FinalAmount, StringFormat=N0}"    Width="90"/>
+                            <DataGridTextColumn Header="Payment"  Binding="{Binding PaymentMethod}" Width="75"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+
+                <!-- Best Sellers -->
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Top 10 Best Sellers" FontSize="15"
+                               FontWeight="Bold" Margin="0,0,0,10"/>
+                    <DataGrid x:Name="dgBestSellers"
+                              AutoGenerateColumns="False" IsReadOnly="True"
+                              RowHeight="34" ColumnHeaderHeight="36"
+                              BorderBrush="#E0E0E0" BorderThickness="1"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#F5F5F5"
+                              AlternatingRowBackground="#FAFAFA"
+                              MaxHeight="360">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="*"/>
+                            <DataGridTextColumn Header="Qty Sold" Binding="{Binding TotalQty}"  Width="75"/>
+                            <DataGridTextColumn Header="Revenue" Binding="{Binding TotalRevenue, StringFormat=N0}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,12 @@
+﻿.vs/
+bin/
+obj/
+
+*.user
+*.suo
+*.cache
+*.pdb
+
+packages/
+
+appsettings.Development.json
